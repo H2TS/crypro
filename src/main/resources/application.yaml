@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/crypto
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.xml
+
+app:
+  bybit:
+    rest-base-url: "https://api.bybit.com"           # можно переключить на тестнет
+    ws-url: "wss://stream.bybit.com/v5/public/linear" # пример публичного WS (уточняется под нужную категорию)
+    category: "linear"                                # spot|linear|inverse
+    default-interval: "1"                             # 1=1m, 3=3m, 5=5m ... (уточняется)
+  ingest:
+    symbols: ["BTCUSDT","ETHUSDT"]
+    interval: "1m"
+    backfill-days: 30
+    schedule:
+      close-gap-cron: "0 */2 * * * *"  # каждые 2 минуты добиваем пропуски
+  news:
+    schedule:
+      cron: "0 */1 * * * *"       # каждые 1 минут
+    sources:
+      - id: "cointelegraph"
+        url: "https://cointelegraph.com/rss"
+        defaultSymbols: [ "BTC","ETH" ]
+      - id: "cryptoslate"
+        url: "https://cryptoslate.com/feed/"
+        defaultSymbols: [ "BTC","ETH","SOL" ]
+      # оставь coindesk; binance_blog временно выключи (HTML)
+      - id: "coindesk"
+        url: "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml"
+        defaultSymbols: [ "BTC","ETH" ]
+      # - id: "binance_blog" ...  <-- пока закомментировать

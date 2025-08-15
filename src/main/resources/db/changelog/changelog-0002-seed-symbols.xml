@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.22.xsd">
+
+    <changeSet id="0002-seed-symbols" author="you">
+        <insert tableName="symbols">
+            <column name="symbol" value="BTCUSDT"/>
+            <column name="base_asset" value="BTC"/>
+            <column name="quote_asset" value="USDT"/>
+        </insert>
+        <insert tableName="symbols">
+            <column name="symbol" value="ETHUSDT"/>
+            <column name="base_asset" value="ETH"/>
+            <column name="quote_asset" value="USDT"/>
+        </insert>
+        <!-- добавь другие, если нужны -->
+    </changeSet>
+</databaseChangeLog>

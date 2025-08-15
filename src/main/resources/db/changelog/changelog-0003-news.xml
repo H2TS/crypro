@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.22.xsd">
+
+    <changeSet id="0003-news" author="you">
+        <createTable tableName="news">
+            <column name="id" type="bigserial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="source" type="text"><constraints nullable="false"/></column>
+            <column name="source_id" type="text"/>
+
+            <column name="url" type="text"><constraints nullable="false"/></column>
+            <column name="url_hash" type="text"><constraints nullable="false" unique="true"/></column>
+
+            <column name="published_at" type="timestamptz"><constraints nullable="false"/></column>
+            <column name="collected_at" type="timestamptz"><constraints nullable="false"/></column>
+
+            <column name="lang" type="text"/>
+            <column name="title" type="text"><constraints nullable="false"/></column>
+            <column name="body" type="text"/>
+
+            <column name="symbols" type="jsonb"/>
+            <column name="tags" type="jsonb"/>
+            <column name="raw_payload" type="jsonb"/>
+        </createTable>
+
+        <createIndex tableName="news" indexName="idx_news_published_at_desc">
+            <column name="published_at" descending="true"/>
+        </createIndex>
+        <createIndex tableName="news" indexName="idx_news_source_pub">
+            <column name="source"/><column name="published_at" descending="true"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

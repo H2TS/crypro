@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.22.xsd">
+
+    <changeSet id="0001-klines" author="you">
+        <createTable tableName="symbols">
+            <column name="symbol" type="text">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="base_asset" type="text" />
+            <column name="quote_asset" type="text" />
+        </createTable>
+
+        <createTable tableName="klines">
+            <column name="symbol" type="text">
+                <constraints nullable="false" />
+            </column>
+            <column name="interval" type="text">
+                <constraints nullable="false" />
+            </column>
+            <column name="open_time" type="timestamptz">
+                <constraints nullable="false" />
+            </column>
+            <column name="open" type="numeric(38,18)">
+                <constraints nullable="false" />
+            </column>
+            <column name="high" type="numeric(38,18)">
+                <constraints nullable="false" />
+            </column>
+            <column name="low" type="numeric(38,18)">
+                <constraints nullable="false" />
+            </column>
+            <column name="close" type="numeric(38,18)">
+                <constraints nullable="false" />
+            </column>
+            <column name="volume" type="numeric(38,18)">
+                <constraints nullable="false" />
+            </column>
+            <column name="close_time" type="timestamptz">
+                <constraints nullable="false" />
+            </column>
+            <column name="trades_count" type="bigint"/>
+        </createTable>
+
+        <addPrimaryKey tableName="klines" columnNames="symbol,interval,open_time" constraintName="pk_klines"/>
+        <addForeignKeyConstraint baseTableName="klines" baseColumnNames="symbol"
+                                 referencedTableName="symbols" referencedColumnNames="symbol"
+                                 constraintName="fk_klines_symbols" deferrable="false" initiallyDeferred="false"/>
+
+        <createIndex tableName="klines" indexName="idx_klines_symbol_interval_time_desc">
+            <column name="symbol"/><column name="interval"/><column name="open_time" descending="true"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>
